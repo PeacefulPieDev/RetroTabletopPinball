@@ -503,7 +503,6 @@ transform = Transform3D(-0.4947782, 0.8574502, 0.14132853, -0.16874507, -0.25433
 sky_mode = 1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=338038602]
-follow_viewport_enabled = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1364503752]
 offset_right = 40.0
@@ -540,9 +539,9 @@ text = "-"
 
 [node name="VirtualJoystick" type="VirtualJoystick" parent="CanvasLayer" unique_id=625141769]
 offset_left = 34.0
-offset_top = 816.0
+offset_top = 1211.0
 offset_right = 74.0
-offset_bottom = 856.0
+offset_bottom = 1251.0
 action_left = &"camera_lookleft"
 action_right = &"camera_lookright"
 action_up = &"camera_up"
@@ -550,9 +549,9 @@ action_down = &"camera_down"
 
 [node name="VirtualJoystick2" type="VirtualJoystick" parent="CanvasLayer" unique_id=1361836983]
 offset_left = 644.0
-offset_top = 810.0
+offset_top = 1205.0
 offset_right = 684.0
-offset_bottom = 850.0
+offset_bottom = 1245.0
 action_left = &"camera_left"
 action_right = &"camera_right"
 action_up = &"camera_forward"
@@ -560,27 +559,27 @@ action_down = &"camera_backward"
 
 [node name="VSlider" type="VSlider" parent="CanvasLayer" unique_id=695115497]
 offset_left = 637.0
-offset_top = 230.0
+offset_top = 625.0
 offset_right = 701.0
-offset_bottom = 660.0
+offset_bottom = 1055.0
 value = 60.0
 
 [node name="HSlider" type="HSlider" parent="CanvasLayer" unique_id=803527329]
 offset_left = 137.0
-offset_top = 769.0
+offset_top = 1164.0
 offset_right = 585.0
-offset_bottom = 886.0
+offset_bottom = 1281.0
 value = 50.0
 
 [node name="Button_Shoot" type="Button" parent="CanvasLayer" unique_id=507189000]
 offset_left = 300.0
-offset_top = 725.0
+offset_top = 1120.0
 offset_right = 421.0
-offset_bottom = 793.0
+offset_bottom = 1188.0
 text = "Shoot"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1913686456]
-transform = Transform3D(-0.021815997, -0.8283947, 0.5597198, 0, 0.559853, 0.82859194, -0.999762, 0.01807656, -0.012213752, 3.9219704, 39.70105, -14.492731)
+transform = Transform3D(-0.021498656, -0.9114879, 0.41076478, -0.0037074774, 0.4109296, 0.91165954, -0.999762, 0.018076556, -0.012213754, -1.0864062, 48.9215, -15.259824)
 script = ExtResource("8_d7370")
 
 [node name="CameraMainDummy" type="Node3D" parent="." unique_id=660265781]
