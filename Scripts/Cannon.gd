@@ -24,4 +24,4 @@ func _on_button_shoot_button_down() -> void:
 	var ball = preload("res://Scenes/Ball.tscn").instantiate()
 	ballposition.add_child(ball)
 	ball.global_position = ballposition.global_position - ballposition.global_transform.basis.z * 2.0
-	ball.apply_central_impulse(ballposition.global_transform.basis.z * 500.0)
+	ball.apply_central_impulse(ballposition.global_transform.basis.z * 1000.0)

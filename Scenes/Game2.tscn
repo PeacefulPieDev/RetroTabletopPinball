@@ -5,9 +5,38 @@
 [ext_resource type="Script" uid="uid://cswx2yw14x1rl" path="res://Scripts/Carousel.gd" id="2_q0ix6"]
 [ext_resource type="Texture2D" uid="uid://ldk402rgxrsg" path="res://il_1140xN.3624299077_gh0m – копія.png" id="3_i2kc5"]
 [ext_resource type="PackedScene" uid="uid://c53xume0tmcwo" path="res://Scenes/Routes.tscn" id="4_k5uwt"]
+[ext_resource type="Texture2D" uid="uid://b10568xigfvhc" path="res://2D/1.png" id="5_xtg0h"]
+[ext_resource type="Texture2D" uid="uid://2fdmeqa5mwpe" path="res://2D/2.png" id="6_n26xc"]
 [ext_resource type="PackedScene" uid="uid://b8k0ovhcwo6sn" path="res://Scenes/Cannon.tscn" id="7_87gmd"]
+[ext_resource type="Texture2D" uid="uid://bll5qtyuc8246" path="res://2D/3.png" id="7_d8e14"]
 [ext_resource type="Script" uid="uid://c7pa5c54khda0" path="res://Scripts/Marker.gd" id="7_d7370"]
+[ext_resource type="Texture2D" uid="uid://cfc7nx1kkroum" path="res://2D/4.png" id="8_4epal"]
 [ext_resource type="Script" uid="uid://crmwhufiv2nv0" path="res://Scripts/Camera.gd" id="8_d7370"]
+[ext_resource type="Texture2D" uid="uid://cf32yx1yjo70q" path="res://2D/5.png" id="9_tw71v"]
+[ext_resource type="Texture2D" uid="uid://b3kh5u3hyghav" path="res://2D/6.png" id="10_kwcjy"]
+[ext_resource type="Texture2D" uid="uid://clo6hd4phgpa4" path="res://2D/7.png" id="11_4c3ys"]
+[ext_resource type="Texture2D" uid="uid://dmwypdh6fueul" path="res://2D/8.png" id="12_1w7ht"]
+[ext_resource type="Texture2D" uid="uid://bdqn2sqa3da3b" path="res://2D/9.png" id="13_1u8s1"]
+[ext_resource type="Texture2D" uid="uid://djqgg72kosdcu" path="res://2D/10.png" id="14_1y2cu"]
+[ext_resource type="Texture2D" uid="uid://kpkc7pwxyvu1" path="res://2D/11.png" id="15_mf1o0"]
+[ext_resource type="Texture2D" uid="uid://cagre5ipivji3" path="res://2D/12.png" id="16_6kt7a"]
+[ext_resource type="Texture2D" uid="uid://nais3ovyw72i" path="res://2D/13.png" id="17_v5rg1"]
+[ext_resource type="Texture2D" uid="uid://bdnyjuhncx3tq" path="res://2D/14.png" id="18_dqw3n"]
+[ext_resource type="Texture2D" uid="uid://x4e3clibvrtc" path="res://2D/15.png" id="19_u11kj"]
+[ext_resource type="Texture2D" uid="uid://dafggrum28diw" path="res://2D/16.png" id="20_oy1bw"]
+[ext_resource type="Texture2D" uid="uid://b1s7brc0pte0a" path="res://2D/17.png" id="21_ynfsy"]
+[ext_resource type="Texture2D" uid="uid://ddgmhj7n3fjyw" path="res://2D/18.png" id="22_na2y1"]
+[ext_resource type="Texture2D" uid="uid://ch2xbxnrjc0lj" path="res://2D/19.png" id="23_oy0wa"]
+[ext_resource type="Texture2D" uid="uid://b3dsnq0u6s1t8" path="res://2D/20.png" id="24_ofwtx"]
+[ext_resource type="Texture2D" uid="uid://bdl64v2jv0ec1" path="res://2D/21.png" id="25_8el4b"]
+[ext_resource type="Texture2D" uid="uid://b0fhlamxkv1vt" path="res://2D/22.png" id="26_oi742"]
+[ext_resource type="Texture2D" uid="uid://bm0jleh5nen4j" path="res://2D/23.png" id="27_xvjbs"]
+[ext_resource type="Texture2D" uid="uid://btlb4xhnqwrvf" path="res://2D/24.png" id="28_o4er7"]
+[ext_resource type="Texture2D" uid="uid://7vug0gh8syr2" path="res://2D/25.png" id="29_3a8vw"]
+[ext_resource type="Texture2D" uid="uid://b6fwyufpyrj05" path="res://2D/26.png" id="30_7xs48"]
+[ext_resource type="Texture2D" uid="uid://eouoasj57ev3" path="res://2D/27.png" id="31_0gk5l"]
+[ext_resource type="Texture2D" uid="uid://c0iu7xoetet3h" path="res://2D/28.png" id="32_e20c3"]
+[ext_resource type="Texture2D" uid="uid://c5fddy1d4homj" path="res://2D/29.png" id="33_687vc"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oid5k"]
 resource_name = "Trap"
@@ -178,7 +207,7 @@ points = PackedVector3Array(0, 0.5, 0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, -0.5, -0.
 script = ExtResource("1_87gmd")
 
 [node name="Arena" type="Node3D" parent="." unique_id=2120506621]
-transform = Transform3D(0.99811697, 0.06133754, 0, -0.06133754, 0.99811697, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(0.9981347, 0.061048534, 0, -0.061048534, 0.9981347, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Sprite3D2" type="Sprite3D" parent="Arena" unique_id=680453341]
 transform = Transform3D(-2.905304e-07, -6.797853, -1.668397e-08, 0, -2.971436e-07, 0.38168472, -6.646561, 2.971436e-07, 7.2927943e-16, -25.910242, 0.36597586, -14.396133)
@@ -318,6 +347,126 @@ metadata/_edit_lock_ = true
 shape = SubResource("ConcavePolygonShape3D_q0ix6")
 metadata/_edit_lock_ = true
 
+[node name="Sprites" type="Node3D" parent="Arena/StaticBody3D" unique_id=1649341922]
+transform = Transform3D(1.1924881e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, 1.1924881e-08, -5.2125306e-16, 0, 0, 0)
+metadata/_edit_lock_ = true
+
+[node name="Sprite3D1" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=2101658186]
+transform = Transform3D(2, 1.7763568e-15, -1.0587912e-22, -1.7763568e-15, 2, 7.1054274e-15, 1.0587912e-22, -7.1054274e-15, 2, -14.681433, 8.66365, -3.7870018e-07)
+texture = ExtResource("5_xtg0h")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=1372650153]
+transform = Transform3D(2, 3.5527137e-15, -1.0587912e-22, -3.5527137e-15, 2, 1.4210855e-14, 1.0587912e-22, -1.4210855e-14, 2, -12.662394, 20.299543, 1.0200274e-06)
+texture = ExtResource("6_n26xc")
+
+[node name="Sprite3D3" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=1466486697]
+transform = Transform3D(2, 1.7763568e-15, -1.0587912e-22, -1.7763568e-15, 2, 7.1054274e-15, 1.0587912e-22, -7.1054274e-15, 2, -28.273277, 20.517673, -8.968561e-07)
+texture = ExtResource("7_d8e14")
+
+[node name="Sprite3D4" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=1389786296]
+transform = Transform3D(1.4291673, -1.3991001, 6.11566e-08, 1.3991, 1.4291672, 2.4951923e-08, -6.11566e-08, 2.4951895e-08, 2, -22.921064, 14.680395, -6.4170047e-07)
+texture = ExtResource("8_4epal")
+
+[node name="Sprite3D5" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=188434834]
+transform = Transform3D(1.9237431, -0.547003, 2.3910253e-08, 0.547003, 1.9237431, 3.3333267e-09, -2.3910262e-08, 3.3332699e-09, 2, -20.050692, 36.38379, -6.367118e-07)
+texture = ExtResource("9_tw71v")
+
+[node name="Sprite3D6" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=1744396299]
+transform = Transform3D(1.6642469, 1.1091808, -4.8483823e-08, -1.1091808, 1.6642469, 1.4676259e-08, 4.8483834e-08, 1.467621e-08, 2, -5.2974095, 27.15445, -1.1869587e-06)
+texture = ExtResource("10_kwcjy")
+
+[node name="Sprite3D7" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=1086920707]
+transform = Transform3D(1.4419569, -1.385915, 6.0580255e-08, 1.385915, 1.4419569, 2.4392875e-08, -6.058028e-08, 2.4392797e-08, 2, -22.697699, 4.9302845, -2.1550969e-07)
+texture = ExtResource("11_4c3ys")
+
+[node name="Sprite3D8" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=1061336268]
+transform = Transform3D(2, 3.5527137e-15, -1.0587912e-22, -3.5527137e-15, 2, 1.4210855e-14, 1.0587912e-22, -1.4210855e-14, 2, -29.654854, 32.960007, -3.3480765e-06)
+texture = ExtResource("12_1w7ht")
+
+[node name="Sprite3D9" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=2018255205]
+transform = Transform3D(2, 3.5527137e-15, -1.0587912e-22, -3.5527137e-15, 2, 1.4210855e-14, 1.0587912e-22, -1.4210855e-14, 2, -11.195738, 32.580555, -1.4241414e-06)
+texture = ExtResource("13_1u8s1")
+
+[node name="Sprite3D10" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=2106163231]
+transform = Transform3D(0.9817891, 1.7424381, -7.6164376e-08, -1.7424381, 0.981789, 4.450745e-08, 7.6164376e-08, 4.450741e-08, 2, -6.6366143, 12.707357, -5.5545627e-07)
+texture = ExtResource("14_1y2cu")
+
+[node name="Sprite3D11" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=1218106537]
+transform = Transform3D(2, 3.5527137e-15, -1.0587912e-22, -3.5527137e-15, 2, 1.4210855e-14, 1.0587912e-22, -1.4210855e-14, 2, -30.250553, 26.843275, -1.1733568e-06)
+texture = ExtResource("15_mf1o0")
+
+[node name="Sprite3D12" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=427080961]
+transform = Transform3D(2, 3.5527137e-15, -1.0587912e-22, -3.5527137e-15, 2, 1.4210855e-14, 1.0587912e-22, -1.4210855e-14, 2, -17.91983, 20.45092, 5.9736244e-08)
+texture = ExtResource("16_6kt7a")
+
+[node name="Sprite3D13" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=754689843]
+transform = Transform3D(1.8308215, -0.8050419, 3.5189494e-08, 0.8050419, 1.8308215, 7.395052e-09, -3.51895e-08, 7.3950095e-09, 2, -2.4371562, 34.144928, -1.4925221e-06)
+texture = ExtResource("17_v5rg1")
+
+[node name="Sprite3D14" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=1742845809]
+transform = Transform3D(2, 3.5527137e-15, -1.0587912e-22, -3.5527137e-15, 2, 1.4210855e-14, 1.0587912e-22, -1.4210855e-14, 2, -27.819588, 41.604733, -1.8186007e-06)
+texture = ExtResource("18_dqw3n")
+
+[node name="Sprite3D15" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=85090400]
+transform = Transform3D(2, 7.1054274e-15, -2.1175824e-22, -7.1054274e-15, 2, 2.842171e-14, 3.1763736e-22, -2.842171e-14, 2, -11.917663, 39.347614, -0.3328608)
+texture = ExtResource("19_u11kj")
+
+[node name="Sprite3D16" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=456825709]
+transform = Transform3D(2, 7.1054274e-15, -2.1175824e-22, -7.1054274e-15, 2, 2.842171e-14, 3.1763736e-22, -2.842171e-14, 2, -28.036446, 47.58096, -2.0798302e-06)
+texture = ExtResource("20_oy1bw")
+
+[node name="Sprite3D17" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=1204148445]
+transform = Transform3D(2, 8.881784e-15, -3.1763736e-22, -8.881784e-15, 2, 3.5527137e-14, 4.2351647e-22, -3.5527137e-14, 2, -10.445608, 49.394936, -1.6822842e-06)
+texture = ExtResource("21_ynfsy")
+
+[node name="Sprite3D18" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=1494892691]
+transform = Transform3D(2, 3.5527137e-15, -1.0587912e-22, -3.5527137e-15, 2, 1.4210855e-14, 1.0587912e-22, -1.4210855e-14, 2, -1.728181, 8.310979, -3.6328444e-07)
+texture = ExtResource("22_na2y1")
+
+[node name="Sprite3D19" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=203803816]
+transform = Transform3D(2, 3.5527137e-15, -1.0587912e-22, -3.5527137e-15, 2, 1.4210855e-14, 1.0587912e-22, -1.4210855e-14, 2, -0.36597848, 19.96676, -8.7277493e-07)
+texture = ExtResource("23_oy0wa")
+
+[node name="Sprite3D20" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=1101546380]
+transform = Transform3D(2, 5.3290705e-15, -1.0587912e-22, -5.3290705e-15, 2, 2.1316282e-14, 2.1175824e-22, -2.1316282e-14, 2, -3.6886818, 20.392736, 6.2279526e-08)
+texture = ExtResource("24_ofwtx")
+
+[node name="Sprite3D21" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=1836940723]
+transform = Transform3D(1.4983617, 1.324731, -5.790581e-08, -1.324731, 1.4983617, 2.1927335e-08, 5.7905833e-08, 2.192727e-08, 2, -29.283308, 13.246969, -5.7904344e-07)
+texture = ExtResource("25_8el4b")
+
+[node name="Sprite3D22" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=1475643520]
+transform = Transform3D(1.3438904, 1.4812016, -6.474537e-08, -1.4812016, 1.3438904, 2.867948e-08, 6.474539e-08, 2.8679434e-08, 2, -7.9587374, 15.442003, -6.749915e-07)
+texture = ExtResource("26_oi742")
+
+[node name="Sprite3D23" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=172707034]
+transform = Transform3D(1.6233401, 1.1682323, -5.1065044e-08, -1.1682323, 1.6233401, 1.6464341e-08, 5.1065058e-08, 1.6464298e-08, 2, 0.05508587, 47.26533, -1.5868454e-07)
+texture = ExtResource("27_xvjbs")
+
+[node name="Sprite3D24" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=1532520439]
+transform = Transform3D(2, 5.3290705e-15, -1.0587912e-22, -5.3290705e-15, 2, 2.1316282e-14, 2.1175824e-22, -2.1316282e-14, 2, -14.124279, 32.563038, -1.4233757e-06)
+texture = ExtResource("28_o4er7")
+
+[node name="Sprite3D25" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=268525594]
+transform = Transform3D(2, 1.0658141e-14, -4.2351647e-22, -1.0658141e-14, 2, 4.2632564e-14, 4.2351647e-22, -4.2632564e-14, 2, -3.8173475, -1.630054, -8.824225e-07)
+texture = ExtResource("29_3a8vw")
+
+[node name="Sprite3D26" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=518655897]
+transform = Transform3D(1.805518, -0.86029327, 3.760461e-08, 0.8602934, 1.805518, 8.501119e-09, -3.760463e-08, 8.501055e-09, 2, -0.45131874, -1.0515939, -0.48764992)
+texture = ExtResource("30_7xs48")
+
+[node name="Sprite3D27" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=2060425161]
+transform = Transform3D(2, 1.7763568e-15, -1.0587912e-22, -1.7763568e-15, 2, 7.1054274e-15, 1.0587912e-22, -7.1054274e-15, 2, -25.386032, 1.6020087, -7.0026026e-08)
+texture = ExtResource("31_0gk5l")
+
+[node name="Sprite3D28" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=246495946]
+transform = Transform3D(1.6055489, -1.1925657, 5.2128694e-08, 1.1925657, 1.6055489, 1.724203e-08, -5.21287e-08, 1.7241987e-08, 2, -21.383213, 46.823483, -2.0467198e-06)
+texture = ExtResource("32_e20c3")
+
+[node name="Sprite3D29" type="Sprite3D" parent="Arena/StaticBody3D/Sprites" unique_id=372500814]
+transform = Transform3D(2, 1.7763568e-15, -1.0587912e-22, -1.7763568e-15, 2, 7.1054274e-15, 1.0587912e-22, -7.1054274e-15, 2, -18.040724, 2.9776285, -1.3015628e-07)
+texture = ExtResource("33_687vc")
+
 [node name="StaticBody3D2" type="StaticBody3D" parent="Arena" unique_id=1753001939]
 
 [node name="CurvedWall" type="MeshInstance3D" parent="Arena/StaticBody3D2" unique_id=1199641738]
@@ -362,7 +511,7 @@ offset_bottom = 40.0
 
 [node name="LineEdit" type="LineEdit" parent="CanvasLayer/HBoxContainer" unique_id=1996119067]
 layout_mode = 2
-max_length = 2
+max_length = 3
 
 [node name="Button" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1752510576]
 layout_mode = 2
@@ -436,9 +585,58 @@ script = ExtResource("8_d7370")
 
 [node name="CameraMainDummy" type="Node3D" parent="." unique_id=660265781]
 
+[node name="Victory" type="CanvasLayer" parent="." unique_id=420170728]
+process_mode = 2
+layer = 10
+visible = false
+
+[node name="Shade" type="ColorRect" parent="Victory" unique_id=966381843]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.02, 0.05, 0.65)
+
+[node name="Center" type="CenterContainer" parent="Victory" unique_id=410922308]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="Victory/Center" unique_id=1015163874]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Victory/Center/Panel" unique_id=145112941]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 28
+
+[node name="Buttons" type="VBoxContainer" parent="Victory/Center/Panel/Margin" unique_id=1779180878]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Message" type="Label" parent="Victory/Center/Panel/Margin/Buttons" unique_id=1882058624]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="Restart" type="Button" parent="Victory/Center/Panel/Margin/Buttons" unique_id=1451098743]
+custom_minimum_size = Vector2(220, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Restart"
+
+[node name="Quit" type="Button" parent="Victory/Center/Panel/Margin/Buttons" unique_id=826502988]
+custom_minimum_size = Vector2(220, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Quit Game"
+
 [connection signal="button_up" from="CanvasLayer/HBoxContainer/Button" to="Arena/Marker" method="_on_button_button_up"]
 [connection signal="button_up" from="CanvasLayer/VBoxContainer_Players/HBoxContainer_Player/Button_Add" to="." method="_on_button_add_pressed"]
 [connection signal="button_up" from="CanvasLayer/VBoxContainer_Players/HBoxContainer_Player/Button_Remove" to="." method="_on_button_remove_pressed"]
 [connection signal="value_changed" from="CanvasLayer/VSlider" to="Arena/Cannon" method="_on_v_slider_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/HSlider" to="Arena/Cannon" method="_on_h_slider_value_changed"]
 [connection signal="button_down" from="CanvasLayer/Button_Shoot" to="Arena/Cannon" method="_on_button_shoot_button_down"]
+[connection signal="pressed" from="Victory/Center/Panel/Margin/Buttons/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Victory/Center/Panel/Margin/Buttons/Quit" to="." method="_on_quit_pressed"]

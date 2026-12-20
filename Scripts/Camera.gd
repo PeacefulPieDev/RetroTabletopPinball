@@ -22,9 +22,12 @@ func switch_camera_to(target_dummy: Node3D, on_camera_switched: Callable, durati
 		target_dummy.global_transform,
 		duration
 	).set_trans(Tween.TRANS_QUAD)
-	tween.tween_callback(on_camera_switched)
+	#Codex
+	if on_camera_switched.is_valid():
+		tween.tween_callback(on_camera_switched)
 
-func swtich_camera_to_default(on_camera_switched: Callable, duration: float = 1.0):
+#Codex
+func swtich_camera_to_default(on_camera_switched: Callable = Callable(), duration: float = 1.0):
 	switch_camera_to(main_dummy, on_camera_switched)
 
 func _process(delta: float) -> void:

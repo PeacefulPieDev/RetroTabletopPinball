@@ -2,20 +2,36 @@ extends RigidBody3D
 
 class_name Marker
 
+#Codex
+signal MovementFinished
+signal won
+
+#Codex
+const FINISH_INDEX := 100
+var has_won := false
+
 @onready var route: Route = $"../Routes".get_node("Route_Main")
 @onready var currentCheckpoint: int = 0
 @onready var camera: Camera3D = $"../../Camera3D"
 
 func _ready():
+	#Codex
+	MovementFinished.connect(camera.swtich_camera_to_default)
 	for hole in get_tree().get_nodes_in_group("Holes"):
 		hole.connect("hole_triggered", _on_hole_triggered)
 
 func _on_hole_triggered(points: int):
+	#Codex
+	if has_won:
+		return
 	camera.switch_camera_to($CameraMarkerDummy, start_movement.bind(points))
 	print("[Marker] Points received: ", points)
 
 func start_movement(points: int):
-	if  currentCheckpoint < 99:
+	#Codex
+	if has_won:
+		return
+	if currentCheckpoint < FINISH_INDEX - 1:
 		currentCheckpoint += 1
 		var tween = create_tween()
 		tween.tween_property(self, "position", route.getCheckpointByIndex(currentCheckpoint).position, 0.4)
@@ -40,6 +56,10 @@ func _input(event):
 func _on_movement_finished(pointsLeft:int):
 
 	var checkpoint = route.getCheckpointByIndex(currentCheckpoint) as Checkpoint
+	#Codex
+	if checkpoint.index == FINISH_INDEX:
+		_finish_game()
+		return
 
 	if checkpoint.exit_checkpoint:
 		route = checkpoint.exit_checkpoint.get_parent().get_parent()
@@ -55,19 +75,40 @@ func _on_movement_finished(pointsLeft:int):
 		var tween = create_tween()
 		tween.tween_property(self, "position", checkpoint.jump_checkpoint.position, 3)
 		currentCheckpoint = checkpoint.jump_checkpoint.index - 1
+		#Codex
+		await tween.finished
+		if checkpoint.jump_checkpoint.index == FINISH_INDEX:
+			_finish_game()
+			return
 	elif checkpoint.secondary_route:
 		route = checkpoint.secondary_route
 		currentCheckpoint = -1 # not 0 becuase secondary route doesn't include first checkpoint
-	elif checkpoint.index == 100:
-		print("[Checkpoint] Player won")
+	#Codex
+	MovementFinished.emit()
 
-	camera.swtich_camera_to_default(Callable())
+#Codex
+func _finish_game():
+	if has_won:
+		return
+	has_won = true
+	freeze = true
+	won.emit()
 
 #Cheat:
 func _on_button_button_up():
+	#Codex
+	if has_won:
+		return
 	var target = int($"../../CanvasLayer/HBoxContainer/LineEdit".text)
+	#Codex
+	if target < 1 or target > FINISH_INDEX:
+		return
+	route = $"../Routes/Route_Main"
 	currentCheckpoint = target - 1
-	position = $"../Routes".get_node("Route_Main").getCheckpointByIndex(currentCheckpoint).position
+	#Codex
+	position = route.getCheckpointByIndex(currentCheckpoint).position
+	if target == FINISH_INDEX:
+		_finish_game()
 
 func set_color(color:Color):
 	var new_mesh = get_node("MeshInstance3D")
