@@ -1,25 +1,28 @@
 [gd_scene format=3 uid="uid://ktqgft2vo86g"]
 
-;Codex
-[ext_resource type="Script" path="res://Scripts/Ball.gd" id="1_ball"]
+[ext_resource type="Script" uid="uid://dbpxg50y2vd7g" path="res://Scripts/Ball.gd" id="1_ball"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_7nh6h"]
+friction = 0.65
 
 [sub_resource type="SphereMesh" id="SphereMesh_whh81"]
 radius = 0.2
 height = 0.4
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_q0ix6"]
-radius = 0.71109396
+radius = 0.6222896
 
 [node name="RigidBody3D_Ball" type="RigidBody3D" unique_id=1386542848]
 disable_mode = 2
 collision_layer = 3
-mass = 0.3
-;Codex
+mass = 0.04
+physics_material_override = SubResource("PhysicsMaterial_7nh6h")
+gravity_scale = 3.041
 script = ExtResource("1_ball")
 metadata/_edit_group_ = true
 
 [node name="Ball" type="MeshInstance3D" parent="." unique_id=1402616192]
-transform = Transform3D(3.5, 0, 0, 0, 3.5, 0, 0, 0, 3.5, 0, 0, 0)
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
 mesh = SubResource("SphereMesh_whh81")
 skeleton = NodePath("../../..")
 

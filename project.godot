@@ -14,10 +14,10 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="Pinball"
+config/name="РетроПінбол"
 run/main_scene="uid://cct1xvewwiifm"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://d2rj237jf5jsn"
 
 [display]
 
@@ -26,6 +26,10 @@ window/size/viewport_height=1280
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 window/handheld/orientation=5
+
+[editor]
+
+import/reimport_missing_imported_files=false
 
 [filesystem]
 

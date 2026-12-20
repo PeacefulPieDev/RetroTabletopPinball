@@ -203,6 +203,100 @@ material = SubResource("StandardMaterial3D_mcx6u")
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mcx6u"]
 points = PackedVector3Array(0, 0.5, 0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
 
+[sub_resource type="StyleBoxFlat" id="StyleBox_player"]
+bg_color = Color(0.045, 0.09, 0.15, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.38, 0.5, 0.62, 0.85)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_turn"]
+bg_color = Color(0.15, 0.92, 0.9, 0.1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.35, 1, 0.91, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.1, 0.95, 0.86, 0.45)
+shadow_size = 6
+
+[sub_resource type="Gradient" id="Gradient_thumb"]
+offsets = PackedFloat32Array(0, 0.26, 0.3, 0.64, 0.68, 0.84, 0.88, 0.96, 1)
+colors = PackedColorArray(0.35, 1, 0.91, 1, 0.35, 1, 0.91, 1, 0.045, 0.09, 0.15, 1, 0.045, 0.09, 0.15, 1, 0.74, 1, 0.97, 1, 0.35, 1, 0.91, 1, 0.02, 0.05, 0.09, 1, 0.02, 0.05, 0.09, 1, 0.02, 0.05, 0.09, 0)
+
+[sub_resource type="GradientTexture2D" id="Texture_thumb"]
+gradient = SubResource("Gradient_thumb")
+width = 44
+height = 44
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_rail"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.045, 0.09, 0.15, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.38, 0.5, 0.62, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_fill"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.06, 0.44, 0.46, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 1, 0.91, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_shoot_pressed"]
+bg_color = Color(0.025, 0.065, 0.11, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.35, 1, 0.91, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_shoot_hover"]
+bg_color = Color(0.07, 0.18, 0.25, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 1, 0.91, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [node name="Game2" type="Node3D" unique_id=827947733]
 script = ExtResource("1_87gmd")
 
@@ -274,7 +368,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.311012, -5.145276, -24.81
 points = 8
 
 [node name="Traps" type="Node3D" parent="Arena" unique_id=1063448014]
-visible = false
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Arena/Traps" unique_id=939088245]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.138672, 0, -3.5057669)
@@ -505,8 +598,10 @@ sky_mode = 1
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=338038602]
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1364503752]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 12.0
+offset_top = 88.0
+offset_right = 170.0
+offset_bottom = 128.0
 
 [node name="LineEdit" type="LineEdit" parent="CanvasLayer/HBoxContainer" unique_id=1996119067]
 layout_mode = 2
@@ -514,75 +609,146 @@ max_length = 3
 
 [node name="Button" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1752510576]
 layout_mode = 2
-text = "JUMP"
+text = "ПЕРЕЙТИ"
 
-[node name="VBoxContainer_Players" type="VBoxContainer" parent="CanvasLayer" unique_id=2000000001]
-offset_left = 7.0
-offset_top = 50.0
-offset_right = 130.0
-offset_bottom = 90.0
+[node name="PlayerBar" type="HBoxContainer" parent="CanvasLayer" unique_id=2000000001]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 76.0
+theme_override_constants/separation = 8
 
-[node name="HBoxContainer_Player" type="HBoxContainer" parent="CanvasLayer/VBoxContainer_Players" unique_id=1441767163]
-layout_mode = 2
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer/VBoxContainer_Players/HBoxContainer_Player" unique_id=1037200636]
+[node name="Card" type="PanelContainer" parent="CanvasLayer/PlayerBar" unique_id=1441767163]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBox_player")
 
-[node name="Button_Add" type="Button" parent="CanvasLayer/VBoxContainer_Players/HBoxContainer_Player" unique_id=1182515354]
+[node name="Content" type="HBoxContainer" parent="CanvasLayer/PlayerBar/Card" unique_id=734298982]
 layout_mode = 2
-text = "+"
+theme_override_constants/separation = 8
+alignment = 1
 
-[node name="Button_Remove" type="Button" parent="CanvasLayer/VBoxContainer_Players/HBoxContainer_Player" unique_id=1770716885]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/PlayerBar/Card/Content" unique_id=1037200636]
+custom_minimum_size = Vector2(10, 24)
 layout_mode = 2
-text = "-"
+size_flags_vertical = 4
 
-[node name="VirtualJoystick" type="VirtualJoystick" parent="CanvasLayer" unique_id=625141769]
-offset_left = 34.0
-offset_top = 1211.0
-offset_right = 74.0
-offset_bottom = 1251.0
-action_left = &"camera_lookleft"
-action_right = &"camera_lookright"
-action_up = &"camera_up"
-action_down = &"camera_down"
+[node name="PlayerName" type="Label" parent="CanvasLayer/PlayerBar/Card/Content" unique_id=89708194]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Гравець 1"
+
+[node name="TurnFrame" type="Panel" parent="CanvasLayer" unique_id=596060741]
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_turn")
 
 [node name="VirtualJoystick2" type="VirtualJoystick" parent="CanvasLayer" unique_id=1361836983]
-offset_left = 644.0
-offset_top = 1205.0
-offset_right = 684.0
-offset_bottom = 1245.0
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -96.0
+offset_top = -176.0
+offset_right = -56.0
+offset_bottom = -136.0
 action_left = &"camera_left"
 action_right = &"camera_right"
 action_up = &"camera_forward"
 action_down = &"camera_backward"
 
 [node name="VSlider" type="VSlider" parent="CanvasLayer" unique_id=695115497]
-offset_left = 637.0
-offset_top = 625.0
-offset_right = 701.0
-offset_bottom = 1055.0
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.32
+anchor_right = 1.0
+anchor_bottom = 0.68
+offset_left = -84.0
+offset_right = -12.0
+theme_override_icons/grabber = SubResource("Texture_thumb")
+theme_override_icons/grabber_highlight = SubResource("Texture_thumb")
+theme_override_styles/slider = SubResource("StyleBox_rail")
+theme_override_styles/grabber_area = SubResource("StyleBox_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBox_fill")
 value = 60.0
 
 [node name="HSlider" type="HSlider" parent="CanvasLayer" unique_id=803527329]
-offset_left = 137.0
-offset_top = 1164.0
-offset_right = 585.0
-offset_bottom = 1281.0
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = -84.0
+offset_right = -26.0
+offset_bottom = -12.0
+theme_override_icons/grabber = SubResource("Texture_thumb")
+theme_override_icons/grabber_highlight = SubResource("Texture_thumb")
+theme_override_styles/slider = SubResource("StyleBox_rail")
+theme_override_styles/grabber_area = SubResource("StyleBox_fill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBox_fill")
 value = 50.0
 
 [node name="Button_Shoot" type="Button" parent="CanvasLayer" unique_id=507189000]
-offset_left = 300.0
-offset_top = 1120.0
-offset_right = 421.0
-offset_bottom = 1188.0
-text = "Shoot"
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -188.0
+offset_right = 88.0
+offset_bottom = -124.0
+theme_override_colors/font_pressed_color = Color(0.35, 1, 0.91, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBox_player")
+theme_override_styles/pressed = SubResource("StyleBox_shoot_pressed")
+theme_override_styles/hover = SubResource("StyleBox_shoot_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBox_shoot_pressed")
+text = "Стріляти"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1913686456]
 transform = Transform3D(-0.021498656, -0.9114879, 0.41076478, -0.0037074774, 0.4109296, 0.91165954, -0.999762, 0.018076556, -0.012213754, -1.0864062, 48.9215, -15.259824)
 script = ExtResource("8_d7370")
 
 [node name="CameraMainDummy" type="Node3D" parent="." unique_id=660265781]
+
+[node name="Startup" type="CanvasLayer" parent="." unique_id=135110437]
+process_mode = 2
+layer = 9
+
+[node name="Shade" type="ColorRect" parent="Startup" unique_id=796285276]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.02, 0.05, 0.78)
+
+[node name="Center" type="CenterContainer" parent="Startup" unique_id=197848556]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Menu" type="VBoxContainer" parent="Startup/Center" unique_id=394966157]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Startup/Center/Menu" unique_id=1188479760]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "ПІНБОЛ"
+horizontal_alignment = 1
+
+[node name="Prompt" type="Label" parent="Startup/Center/Menu" unique_id=896257507]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Оберіть кількість гравців"
+horizontal_alignment = 1
+
+[node name="Counts" type="HBoxContainer" parent="Startup/Center/Menu" unique_id=291368810]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
 
 [node name="Victory" type="CanvasLayer" parent="." unique_id=420170728]
 process_mode = 2
@@ -623,17 +789,15 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(220, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "Restart"
+text = "Почати заново"
 
 [node name="Quit" type="Button" parent="Victory/Center/Panel/Margin/Buttons" unique_id=826502988]
 custom_minimum_size = Vector2(220, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "Quit Game"
+text = "Вийти з гри"
 
-[connection signal="button_up" from="CanvasLayer/HBoxContainer/Button" to="Arena/Marker" method="_on_button_button_up"]
-[connection signal="button_up" from="CanvasLayer/VBoxContainer_Players/HBoxContainer_Player/Button_Add" to="." method="_on_button_add_pressed"]
-[connection signal="button_up" from="CanvasLayer/VBoxContainer_Players/HBoxContainer_Player/Button_Remove" to="." method="_on_button_remove_pressed"]
+[connection signal="button_up" from="CanvasLayer/HBoxContainer/Button" to="." method="_jump_active_marker"]
 [connection signal="value_changed" from="CanvasLayer/VSlider" to="Arena/Cannon" method="_on_v_slider_value_changed"]
 [connection signal="value_changed" from="CanvasLayer/HSlider" to="Arena/Cannon" method="_on_h_slider_value_changed"]
 [connection signal="button_down" from="CanvasLayer/Button_Shoot" to="Arena/Cannon" method="_on_button_shoot_button_down"]

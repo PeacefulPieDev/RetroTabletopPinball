@@ -3,7 +3,8 @@ extends Node3D
 
 class_name Hole
 
-signal hole_triggered(points: int)
+#Codex
+signal hole_triggered(points: int, body: Node3D)
 
 @export var points: int = 0:
 	set(value):
@@ -12,4 +13,5 @@ signal hole_triggered(points: int)
 
 func _on_body_entered(body: Node3D) -> void:
 	print("[Hole] Ball in the hole! points: " + str(points))
-	emit_signal("hole_triggered", points)
+	#Codex
+	hole_triggered.emit(points, body)

@@ -12,15 +12,11 @@ var has_won := false
 
 @onready var route: Route = $"../Routes".get_node("Route_Main")
 @onready var currentCheckpoint: int = 0
-@onready var camera: Camera3D = $"../../Camera3D"
+#Codex
+@onready var camera: Camera3D = get_viewport().get_camera_3d()
 
-func _ready():
-	#Codex
-	MovementFinished.connect(camera.swtich_camera_to_default)
-	for hole in get_tree().get_nodes_in_group("Holes"):
-		hole.connect("hole_triggered", _on_hole_triggered)
-
-func _on_hole_triggered(points: int):
+#Codex
+func move_by(points: int):
 	#Codex
 	if has_won:
 		return
@@ -39,20 +35,6 @@ func start_movement(points: int):
 	else:
 		_on_movement_finished(0)
 
-func _input(event):
-	if event is InputEventKey and not event.pressed:
-#Cheat:
-		match event.keycode:
-			KEY_KP_1: _on_hole_triggered(1)
-			KEY_KP_2: _on_hole_triggered(2)
-			KEY_KP_3: _on_hole_triggered(3)
-			KEY_KP_4: _on_hole_triggered(4)
-			KEY_KP_5: _on_hole_triggered(5)
-			KEY_KP_6: _on_hole_triggered(6)
-			KEY_KP_7: _on_hole_triggered(7)
-			KEY_KP_8: _on_hole_triggered(8)
-			KEY_KP_9: _on_hole_triggered(9)
-
 func _on_movement_finished(pointsLeft:int):
 
 	var checkpoint = route.getCheckpointByIndex(currentCheckpoint) as Checkpoint
@@ -66,7 +48,8 @@ func _on_movement_finished(pointsLeft:int):
 		currentCheckpoint = checkpoint.exit_checkpoint.index - 1
 
 	if pointsLeft > 0:
-		_on_hole_triggered(pointsLeft)
+		#Codex
+		move_by(pointsLeft)
 		return
 
 	if checkpoint.skip_turn:
@@ -84,7 +67,7 @@ func _on_movement_finished(pointsLeft:int):
 		route = checkpoint.secondary_route
 		currentCheckpoint = -1 # not 0 becuase secondary route doesn't include first checkpoint
 	#Codex
-	MovementFinished.emit()
+	camera.swtich_camera_to_default(MovementFinished.emit)
 
 #Codex
 func _finish_game():
